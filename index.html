@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RECHTANGLE LABS | Sitio Oficial</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1f0a33, #090510 75%);
+      color: #f3e8ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    h1 {
+      font-size: 2.6rem;
+      letter-spacing: 3px;
+      color: #d8b4fe;
+      text-shadow: 0 0 18px #a855f7;
+    }
+    .subtitulo {
+      color: #c084fc;
+      margin-top: 8px;
+      font-size: 1.05rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: rgba(28, 14, 46, 0.85);
+      border: 1px solid #7e22ce;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(192, 132, 252, 0.4);
+    }
+    .card h2 {
+      color: #e9d5ff;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: #d8b4fe;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .contador {
+      background: #140824;
+      border: 2px solid #a855f7;
+      border-radius: 16px;
+      padding: 25px 35px;
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 25px;
+    }
+    #reloj {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #38bdf8;
+      margin-top: 10px;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+    button {
+      background: linear-gradient(90deg, #9333ea, #c026d3);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(192, 38, 211, 0.5);
+      transition: transform 0.15s;
+    }
+    button:hover { transform: scale(1.05); }
+    footer {
+      margin-top: auto;
+      padding-top: 30px;
+      color: #9333ea;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>RECHTANGLE LABS</h1>
+    <p class="subtitulo">Laboratorio oficial de C++, Bytebeat y experimentos en la HP Roja</p>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <h2>⚡ ULTRAEGO.EXE</h2>
+      <p>Motor visual en C++ con lluvia Matrix morada, efectos GDI seguros y frecuencias matematicas en tiempo real.</p>
+    </div>
+    <div class="card">
+      <h2>👻 GHOST WRITER</h2>
+      <p>Simulador de escritura autonoma con audio mecanico retro y destellos de pantalla controlados por ESC.</p>
+    </div>
+    <div class="card">
+      <h2>📦 SETUP WIZARD v2.0</h2>
+      <p>Asistente de instalacion profesional creado desde cero para desplegar paquetes en C:\RechtangleLabs.</p>
+    </div>
+  </section>
+
+  <section class="contador">
+    <h2>👑 Cuenta regresiva: 5 de Enero (PC Gamer + Cumpleaños)</h2>
+    <div id="reloj">Calculando tiempo...</div>
+  </section>
+
+  <button onclick="tocarBytebeat()">🎵 Probar Sintetizador Bytebeat</button>
+
+  <footer>Creado por Riki en VS Code • 2026</footer>
+
+  <script>
+    // Cuenta regresiva en tiempo real al 5 de enero de 2027
+    const meta = new Date("January 5, 2027 00:00:00").getTime();
+    setInterval(() => {
+      const ahora = new Date().getTime();
+      const diff = meta - ahora;
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const segs = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById("reloj").innerText = `${dias}d ${horas}h ${mins}m ${segs}s`;
+    }, 1000);
+
+    // Sintetizador Bytebeat Web Audio API
+    function tocarBytebeat() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const buffer = ctx.createBuffer(1, 24000, 8000);
+      const data = buffer.getChannelData(0);
+      for (let t = 0; t < 24000; t++) {
+        data[t] = (((t * (t >> 5 | t >> 8)) ^ (t >> 3)) & 255) / 128 - 1;
+      }
+      const fuente = ctx.createBufferSource();
+      fuente.buffer = buffer;
+      fuente.connect(ctx.destination);
+      fuente.start();
+    }
+  </script>
+
+</body>
+</html>
